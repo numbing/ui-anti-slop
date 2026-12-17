@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Anti-Slop | Agent Skill &amp; Deterministic UI Linter</title>
+    <meta
+      name="description"
+      content="Open-source Agent Skill and zero-dependency UI linter that catches generic AI design slop, enforces design tokens, checks git diffs, and audits mobile contrast."
+    />
+    <link rel="canonical" href="https://numbing.github.io/ui-anti-slop/" />
+    <meta property="og:title" content="UI Anti-Slop: Agent Skill &amp; UI Linter" />
+    <meta
+      property="og:description"
+      content="Stop AI coding agents from generating purple gradients, 3-card icon walls, fake stats, and inaccessible divs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://numbing.github.io/ui-anti-slop/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">AS</span>
+          <span>ui-anti-slop</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#showcase">Before &amp; After</a>
+          <a href="#presets">Visual Presets</a>
+          <a href="#rules">Rules</a>
+          <a href="#install">Install &amp; CI</a>
+          <a href="https://github.com/numbing/ui-anti-slop">GitHub</a>
+          <a href="https://www.apply-tracker.com">Apply Tracker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Open-source Agent Skill + Zero-Dependency Linter</p>
+          <h1>Stop AI agents from shipping generic UI slop</h1>
+          <p class="hero-sub">
+            Prompt-only style guides get ignored. UI Anti-Slop combines concrete layout alternatives,
+            13 static and structural checks, git diff gating, and an optional Playwright viewport audit.
+          </p>
+
+          <div class="hero-actions">
+            <div class="install-box">
+              <code id="install-cmd">npx skills add numbing/ui-anti-slop</code>
+              <button type="button" id="copy-install-btn" class="btn btn-primary btn-sm">
+                Copy
+              </button>
+            </div>
+            <a class="btn" href="https://github.com/numbing/ui-anti-slop">View on GitHub</a>
+          </div>
+
+          <div class="metric-bar" aria-label="Package capabilities">
+            <div class="metric-cell">
+              <span class="metric-label">Static &amp; structural rules</span>
+              <span class="metric-value">13</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Browser layout checks</span>
+              <span class="metric-value">5</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Greenfield taste presets</span>
+              <span class="metric-value">4</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Runtime dependencies</span>
+              <span class="metric-value">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="band band-alt">
+        <div class="container">
+          <h2>Before vs. After Showcase</h2>
+          <p class="section-sub">
+            Compare default AI-generated templates against the exact same prompts built with
+            ui-anti-slop rules and verified by check-ui-slop.mjs.
+          </p>
+
+          <div class="controls-row">
+            <div class="tab-group" role="tablist" aria-label="UI Scenarios">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-scenario="hero">
+                SaaS Hero
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-scenario="dashboard">
+                Analytics Dashboard
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-scenario="pricing">
+                Pricing &amp; Limits
+              </button>
+            </div>
+
+            <div class="tab-group" role="group" aria-label="Comparison view">
+              <button type="button" class="tab-btn" aria-pressed="true" data-view-mode="both">
+                Side by Side
+              </button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-view-mode="before">
+                Before Only
+              </button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-view-mode="after">
+                After Only
+              </button>
+            </div>
+          </div>
+
+          <div id="showcase-grid" class="showcase-grid" data-view="both">
+            <article class="compare-panel panel-before">
+              <div class="panel-head">
+                <h3 class="panel-title">Before (Default AI Prompt)</h3>
+                <span id="before-score" class="badge badge-danger">6 violations</span>
+              </div>
+              <div id="before-preview" class="preview-stage"></div>
+              <ul id="before-violations" class="violations-list"></ul>
+            </article>
+
+            <article class="compare-panel panel-after">
+              <div class="panel-head">
+                <h3 class="panel-title">After (With ui-anti-slop)</h3>
+                <span id="after-score" class="badge badge-ok">0 violations</span>
+              </div>
+              <div id="after-preview" class="preview-stage"></div>
+              <ul id="after-notes" class="violations-list"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="presets" class="band">
+        <div class="container">
+          <h2>Greenfield Visual Directions</h2>
+          <p class="section-sub">
+            Removing gradients should never leave a gray wireframe. When starting without an
+            existing theme, pick one calibrated 6-token direction below.
+          </p>
+
+          <div class="controls-row">
+            <div class="tab-group" role="group" aria-label="Visual direction presets">
+              <button type="button" class="tab-btn" aria-pressed="true" data-preset-choice="warm-editorial">
+                Warm Editorial
+              </button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-preset-choice="dense-utility">
+                Dense Utility Tool
+              </button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-preset-choice="technical-mono">
+                Technical Mono
+              </button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-preset-choice="dark-studio">
+                Dark Studio
+              </button>
+            </div>
+          </div>
+
+          <div class="preset-layout">
+            <div id="preset-stage" class="preset-stage" data-preset="warm-editorial">
+              <div class="preset-card">
+                <h3 id="preset-heading">Calm reading hierarchy with warm cream surfaces</h3>
+                <p id="preset-body">
+                  Pairs Fraunces headings with Plus Jakarta Sans body copy, 1px warm borders, and
+                  a single earthy olive accent.
+                </p>
+                <button type="button" id="preset-cta" class="preset-btn">Save draft</button>
+              </div>
+            </div>
+
+            <div>
+              <p id="preset-summary" class="section-sub">
+                Best for content products, career tools, and calm SaaS landing pages.
+              </p>
+              <pre class="token-readout"><code id="preset-tokens"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules" class="band band-alt">
+        <div class="container">
+          <h2>Static, Structural, and Browser Rules</h2>
+          <p class="section-sub">
+            Every rule reports exact file and line locations, supports inline and config-level
+            overrides, and works in git diff mode on legacy repositories.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Rule ID</th>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">What it catches</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>no-ui-emoji</code></td>
+                  <td>Static</td>
+                  <td>error</td>
+                  <td>Decorative emojis inside JSX, HTML, buttons, or headings</td>
+                </tr>
+                <tr>
+                  <td><code>no-gradient-background</code></td>
+                  <td>Static</td>
+                  <td>error</td>
+                  <td>CSS/Tailwind gradients and rainbow bg-clip-text headings</td>
+                </tr>
+                <tr>
+                  <td><code>no-hardcoded-color</code></td>
+                  <td>Static</td>
+                  <td>warn</td>
+                  <td>Raw hex, RGB, or HSL values outside theme/token files</td>
+                </tr>
+                <tr>
+                  <td><code>no-slop-animation</code></td>
+                  <td>Static</td>
+                  <td>warn</td>
+                  <td>Bouncing or decorative pulsing animations outside skeleton loaders</td>
+                </tr>
+                <tr>
+                  <td><code>no-fake-social-proof</code></td>
+                  <td>Static</td>
+                  <td>error</td>
+                  <td>Invented stats and placeholder copy outside intentional test fixtures</td>
+                </tr>
+                <tr>
+                  <td><code>no-colored-left-border-stat</code></td>
+                  <td>Static</td>
+                  <td>warn</td>
+                  <td>Colored border-l-4 or border-l-2 stat card tiles</td>
+                </tr>
+                <tr>
+                  <td><code>no-clickable-div</code></td>
+                  <td>Static</td>
+                  <td>error</td>
+                  <td>Interactive div click handlers missing an explicit ARIA role</td>
+                </tr>
+                <tr>
+                  <td><code>no-focus-strip</code></td>
+                  <td>Static</td>
+                  <td>error</td>
+                  <td>outline-none without a visible focus-visible or ring replacement</td>
+                </tr>
+                <tr>
+                  <td><code>no-em-dash-ui</code></td>
+                  <td>Static</td>
+                  <td>warn</td>
+                  <td>Em dash characters in user-facing UI strings</td>
+                </tr>
+                <tr>
+                  <td><code>no-hue-sprawl</code></td>
+                  <td>Structural</td>
+                  <td>warn</td>
+                  <td>Four or more unrelated Tailwind color hues mixed in one file</td>
+                </tr>
+                <tr>
+                  <td><code>no-nested-cards</code></td>
+                  <td>Structural</td>
+                  <td>warn</td>
+                  <td>Bordered or shadowed cards nested inside other cards</td>
+                </tr>
+                <tr>
+                  <td><code>no-broken-heading-order</code></td>
+                  <td>Structural</td>
+                  <td>error</td>
+                  <td>Multiple h1 tags or skipped heading levels in a component</td>
+                </tr>
+                <tr>
+                  <td><code>no-missing-async-states</code></td>
+                  <td>Structural</td>
+                  <td>warn</td>
+                  <td>Fetched list renders missing explicit empty or error states</td>
+                </tr>
+                <tr>
+                  <td><code>audit-browser.mjs</code></td>
+                  <td>Live DOM</td>
+                  <td>optional</td>
+                  <td>Horizontal overflow, small mobile tap targets, WCAG contrast, dead gaps</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="band">
+        <div class="container">
+          <h2>Install, Auto-Detect, and Gate Pull Requests</h2>
+          <p class="section-sub">
+            Start in seconds with automatic stack detection and diff-only PR checks that ignore
+            untouched legacy files.
+          </p>
+
+          <div class="split-2">
+            <div>
+              <h3>Local CLI &amp; Diff Mode</h3>
+              <pre class="code-block"><code># 1. Auto-detect stack &amp; write .ui-antislop.json
+node skills/ui-anti-slop/scripts/check-ui-slop.mjs --init
+
+# 2. Lint only added/modified lines vs. HEAD
+node skills/ui-anti-slop/scripts/check-ui-slop.mjs --diff
+
+# 3. Optional live viewport &amp; contrast audit
+node skills/ui-anti-slop/scripts/audit-browser.mjs http://localhost:3000</code></pre>
+            </div>
+
+            <div>
+              <h3>GitHub Action (PR Diff Gate)</h3>
+              <pre class="code-block"><code>name: UI Anti-Slop
+on: [pull_request]
+jobs:
+  lint-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npx skills add numbing/ui-anti-slop -y
+      - run: node .agents/skills/ui-anti-slop/scripts/check-ui-slop.mjs --diff --base origin/main</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          Built and battle-tested in production at
+          <a href="https://www.apply-tracker.com">Apply Tracker</a>, a job application tracker,
+          CV maker, and resume checker.
+        </p>
+        <p>MIT License</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

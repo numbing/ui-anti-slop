@@ -1,0 +1,38 @@
+{
+  "name": "ui-anti-slop",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "An open-source Agent Skill and zero-dependency linter that stops AI coding agents from generating generic UI slop.",
+  "engines": {
+    "node": ">=18"
+  },
+  "author": {
+    "name": "Apply Tracker",
+    "url": "https://www.apply-tracker.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/numbing/ui-anti-slop.git"
+  },
+  "homepage": "https://numbing.github.io/ui-anti-slop/",
+  "bin": {
+    "check-ui-slop": "./skills/ui-anti-slop/scripts/check-ui-slop.mjs",
+    "audit-ui-browser": "./skills/ui-anti-slop/scripts/audit-browser.mjs"
+  },
+  "scripts": {
+    "check": "node skills/ui-anti-slop/scripts/check-ui-slop.mjs",
+    "check:diff": "node skills/ui-anti-slop/scripts/check-ui-slop.mjs --diff",
+    "audit:browser": "node skills/ui-anti-slop/scripts/audit-browser.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-coding",
+    "ui-design",
+    "design-system",
+    "linter",
+    "anti-slop",
+    "accessibility"
+  ]
+}

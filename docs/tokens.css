@@ -1,0 +1,85 @@
+:root {
+  --bg: #faefde;
+  --surface: #fff9ef;
+  --surface-alt: #f2e4ce;
+  --border: #dfd3be;
+  --ink: #2f321c;
+  --muted: #5d6048;
+  --accent: #626739;
+  --accent-hover: #4e532c;
+  --on-accent: #fff9ef;
+  --danger: #9f2d20;
+  --danger-bg: #fbeae7;
+  --danger-border: #e6b8b1;
+  --warn: #855200;
+  --warn-bg: #fdf2dc;
+  --ok: #2f5d34;
+  --ok-bg: #eaf4eb;
+  --shadow-soft: 0 10px 30px rgba(47, 50, 28, 0.06);
+
+  /* Isolated preview tokens for Before (AI Slop) mockups */
+  --slop-bg-gradient: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #0e7490 100%);
+  --slop-surface: rgba(255, 255, 255, 0.1);
+  --slop-border: rgba(255, 255, 255, 0.22);
+  --slop-ink: #ffffff;
+  --slop-muted: #cbd5e1;
+  --slop-pill-bg: rgba(167, 139, 250, 0.22);
+  --slop-card-bg: #0f172a;
+  --slop-accent: #a855f7;
+  --slop-accent-blue: #3b82f6;
+  --slop-accent-green: #10b981;
+  --slop-accent-amber: #f59e0b;
+
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Interactive Greenfield Visual Direction Presets */
+[data-preset="warm-editorial"] {
+  --p-bg: #faefde;
+  --p-surface: #fff9ef;
+  --p-border: #dfd3be;
+  --p-ink: #2f321c;
+  --p-muted: #5d6048;
+  --p-accent: #626739;
+  --p-on-accent: #fff9ef;
+  --p-radius: 10px;
+  --p-heading-font: var(--font-heading);
+}
+
+[data-preset="dense-utility"] {
+  --p-bg: #f6f7f8;
+  --p-surface: #ffffff;
+  --p-border: #dfe3e8;
+  --p-ink: #161b22;
+  --p-muted: #57606a;
+  --p-accent: #1f5f8b;
+  --p-on-accent: #ffffff;
+  --p-radius: 6px;
+  --p-heading-font: var(--font-sans);
+}
+
+[data-preset="technical-mono"] {
+  --p-bg: #f4f4f1;
+  --p-surface: #fcfcfa;
+  --p-border: #d6d5ce;
+  --p-ink: #181816;
+  --p-muted: #5a5952;
+  --p-accent: #9a3412;
+  --p-on-accent: #fcfcfa;
+  --p-radius: 4px;
+  --p-heading-font: var(--font-mono);
+}
+
+[data-preset="dark-studio"] {
+  --p-bg: #141517;
+  --p-surface: #1d1f22;
+  --p-border: #2e3238;
+  --p-ink: #eef0f3;
+  --p-muted: #a1a7b3;
+  --p-accent: #d97745;
+  --p-on-accent: #141517;
+  --p-radius: 8px;
+  --p-heading-font: var(--font-sans);
+}

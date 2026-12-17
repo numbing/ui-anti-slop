@@ -1,0 +1,35 @@
+{
+  "ignorePaths": [
+    "**/theme.*",
+    "**/tokens.*",
+    "**/opengraph-image.*",
+    "**/pdf/**"
+  ],
+  "colorIgnorePaths": [
+    "**/theme.*",
+    "**/tokens.*",
+    "**/cv-templates/**",
+    "**/opengraph-image.*",
+    "**/pdf/**"
+  ],
+  "maxHueFamilies": 4,
+  "rules": {
+    "no-ui-emoji": "error",
+    "no-gradient-background": "error",
+    "no-hardcoded-color": "warn",
+    "no-slop-animation": "warn",
+    "no-fake-social-proof": "error",
+    "no-colored-left-border-stat": "warn",
+    "no-clickable-div": "error",
+    "no-focus-strip": "error",
+    "no-em-dash-ui": "warn",
+    "no-hue-sprawl": "warn",
+    "no-nested-cards": "warn",
+    "no-broken-heading-order": "error",
+    "no-missing-async-states": "warn"
+  },
+  "extraBannedStrings": [
+    "in today's competitive",
+    "game-changer"
+  ]
+}
