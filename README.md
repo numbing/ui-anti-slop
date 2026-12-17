@@ -2,7 +2,9 @@
 
 An open-source Agent Skill and zero-dependency linter that stops AI coding agents from generating generic UI slop and enforces real design tokens, content-driven layouts, accessible markup, and live viewport quality.
 
-**Live interactive Before vs. After showcase:** [numbing.github.io/ui-anti-slop](https://numbing.github.io/ui-anti-slop/)
+**Live interactive showcase:** https://numbing.github.io/ui-anti-slop/
+
+[![Before vs. After comparison showing 6 UI slop violations reduced to 0 with ui-anti-slop](./docs/before-after.jpg)](https://numbing.github.io/ui-anti-slop/)
 
 ## Why this is different from prompt-only skills
 
@@ -143,7 +145,7 @@ Place `// ui-anti-slop-ignore-file` in the first 5 lines of a fixture file to sk
 
 ## Hosting the interactive showcase on GitHub Pages
 
-The `docs/` folder contains a zero-build static showcase site. In your GitHub repository settings, go to **Settings -> Pages**, choose **Deploy from a branch**, and select `main` with the `/docs` folder.
+The `docs/` folder contains a zero-build static showcase site served at https://numbing.github.io/ui-anti-slop/. In your GitHub repository settings, go to **Settings -> Pages**, choose **Deploy from a branch**, and select `main` with the `/docs` folder.
 
 ## Built at Apply Tracker
 
